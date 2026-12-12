@@ -24,6 +24,10 @@ works against any installed Tellie build.
   `claude plugin marketplace add ChazinMac/tellie-dev` then
   `claude plugin install tellie-pulse@tellie`. See
   [plugins/tellie-pulse/README.md](plugins/tellie-pulse/README.md).
+- **`plugins/tellie-pulse-directory/`**: the skills-only build of Tellie Pulse
+  submitted to Anthropic's plugin directory (no hooks, MCP server or scripts,
+  which the directory accepts only from Verified organizations). See
+  [plugins/tellie-pulse-directory/README.md](plugins/tellie-pulse-directory/README.md).
 - **`streamdeck/`**: a Stream Deck plugin (Send Clipboard, Pulse, Clear Notch)
   for the Elgato Marketplace. See [streamdeck/README.md](streamdeck/README.md).
 - **`cookbook/`** — recipes for the notch surface (start with
