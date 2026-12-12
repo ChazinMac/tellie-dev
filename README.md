@@ -19,6 +19,8 @@ works against any installed Tellie build.
   [cli/README.md](cli/README.md).
 - **`mcp/`** — an MCP server (`@tellie/mcp`) so MCP-aware AI clients (Claude
   Desktop, Cursor, etc.) can push to Tellie. See [mcp/README.md](mcp/README.md).
+- **`streamdeck/`**: a Stream Deck plugin (Send Clipboard, Pulse, Clear Notch)
+  for the Elgato Marketplace. See [streamdeck/README.md](streamdeck/README.md).
 - **`cookbook/`** — recipes for the notch surface (start with
   [agent lifecycle status](cookbook/agent-lifecycle-status.md)).
 - **[`CHEATSHEET.md`](CHEATSHEET.md)** — copy-paste terminal quick reference
