@@ -19,7 +19,17 @@ import { readFileSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const server = new McpServer({ name: "tellie", version: "0.0.1" });
+// Report the real package version to clients (package.json always ships in
+// the npm tarball, even though "files" lists only index.mjs).
+const PKG_VERSION = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
+  } catch {
+    return "0.0.0";
+  }
+})();
+
+const server = new McpServer({ name: "tellie", version: PKG_VERSION });
 
 // Tellie writes two local files an agent can READ (no API needed): a live
 // snapshot (state.json, always written, free) and the daily history
