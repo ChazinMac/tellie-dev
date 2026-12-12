@@ -19,6 +19,11 @@ works against any installed Tellie build.
   [cli/README.md](cli/README.md).
 - **`mcp/`** — an MCP server (`@tellie/mcp`) so MCP-aware AI clients (Claude
   Desktop, Cursor, etc.) can push to Tellie. See [mcp/README.md](mcp/README.md).
+- **`plugins/tellie-pulse/`**: the **Tellie Pulse** Claude Code plugin (skill + MCP
+  server + finish/needs-you hooks). Install with
+  `claude plugin marketplace add ChazinMac/tellie-dev` then
+  `claude plugin install tellie-pulse@tellie`. See
+  [plugins/tellie-pulse/README.md](plugins/tellie-pulse/README.md).
 - **`cookbook/`** — recipes for the notch surface (start with
   [agent lifecycle status](cookbook/agent-lifecycle-status.md)).
 - **[`CHEATSHEET.md`](CHEATSHEET.md)** — copy-paste terminal quick reference

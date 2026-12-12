@@ -1,0 +1,18 @@
+{
+  "name": "tellie",
+  "owner": {
+    "name": "Steve Chazin",
+    "url": "https://tellieapp.com/?via=mkt-claude"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Tellie, the silent second screen in the Mac notch."
+  },
+  "plugins": [
+    {
+      "name": "tellie-pulse",
+      "source": "./plugins/tellie-pulse",
+      "description": "Claude pulses what it's doing to your Mac notch: live status, clickable PR and preview links, and a quiet tap when a long task finishes or needs you.",
+      "category": "productivity"
+    }
+  ]
+}
