@@ -35,7 +35,7 @@ Requires the Tellie app for macOS 14 or later, free to download at tellieapp.com
 
 ## Category and tags
 
-Category: Productivity (or Streaming). Tags: teleprompter, prompter, script, notch, macOS, streaming, presenting.
+Type: Streaming. Tags: teleprompter, prompter, script, notch, macOS, streaming, presenting.
 
 ## Assets (sizes from Elgato's guidelines)
 
