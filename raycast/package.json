@@ -4,7 +4,7 @@
   "title": "Tellie",
   "description": "Send selected text or the clipboard to Tellie in your Mac notch, and post or clear quick status lines.",
   "icon": "extension-icon.png",
-  "author": "chazinmac",
+  "author": "steve_chazin",
   "categories": [
     "Productivity",
     "Developer Tools"
