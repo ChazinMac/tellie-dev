@@ -41,5 +41,5 @@ Category: Productivity (or Streaming). Tags: teleprompter, prompter, script, not
 
 - App icon: 288 x 288 PNG, no text or links: `com.tellieapp.tellie.sdPlugin/imgs/plugin/marketplace.png`.
 - Thumbnail: 1920 x 960 PNG: `marketplace/thumbnail.png`.
-- Gallery, in this order (1920 x 960 PNG each): `marketplace/gallery-1-ad-lib.png`, `marketplace/gallery-2-invisible.png`, `marketplace/gallery-3-keys.png`.
+- Gallery, in this order (1920 x 960 PNG each): `marketplace/gallery-1-ad-lib.png`, `marketplace/gallery-2-invisible.png`, `marketplace/gallery-3-keys.png`, `marketplace/gallery-4-hotkeys.png`.
 - To change the art, edit `marketplace/build.py` or `marketplace/src/cards.css` and run `python3 marketplace/build.py`.

@@ -35,6 +35,39 @@ def deck(layout, press=None, scale=1.0):
             f'<div class="keys">{"".join(cells)}</div></div>')
 
 
+def ico(d):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" '
+            f'stroke-linejoin="round">{d}</svg>')
+
+
+HOTKEYS = {
+    'play': (ico('<path d="M5 5v14l9-7z"/><path d="M17 5v14M21 5v14"/>'), 'Play', '\u2318\u21e7P'),
+    'listen': (ico('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'), 'Listen', '\u2318\u21e7M'),
+    'top': (ico('<path d="M5 4h14M12 20V8M6.5 13.5 12 8l5.5 5.5"/>'), 'Top', '\u2318\u21e7R'),
+    'show': (ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), 'Show', '\u2318\u21e7E'),
+    'next': (ico('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'), 'Next words', 'F8'),
+    'phrase': (ico('<path d="M5 7h5v5c0 3-2 5-4.5 5.5M14 7h5v5c0 3-2 5-4.5 5.5"/>'), 'Key phrase', 'F9'),
+    'again': (ico('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4h4"/>'), 'Again', 'F7'),
+}
+
+
+def deck_mixed(layout, press=None, scale=1.0):
+    """Like deck(), but entries may also be HOTKEYS names (icon, title and shortcut drawn on the key)."""
+    cells = []
+    for name in layout:
+        cls = 'key on press' if name == press else 'key on'
+        if name is None:
+            cells.append('<div class="key"></div>')
+        elif name in KEYS:
+            img, label = KEYS[name]
+            cells.append(f'<div class="{cls}"><img src="assets/{img}" alt=""><span>{label}</span></div>')
+        else:
+            svg, label, sc = HOTKEYS[name]
+            cells.append(f'<div class="{cls} hk"><i class="bar"></i>{svg}<span>{label}</span><small>{sc}</small></div>')
+    return (f'<div class="deck" style="transform:scale({scale});transform-origin:top left">'
+            f'<div class="keys">{"".join(cells)}</div></div>')
+
+
 ROW = [None] * 15
 TOP3 = ['send', 'pulse', 'clear'] + [None] * 12
 MID3 = [None] * 5 + [None, 'send', 'pulse', 'clear', None] + [None] * 5
@@ -112,6 +145,25 @@ CARDS['gallery-3-keys'] = page(f'''
   <div style="margin-top:70px">{deck(MID3, press='pulse', scale=1.0)}</div>
 </div>
 ''')
+
+# Gallery 4: Tellie's global shortcuts on keys, via Stream Deck's built-in Hotkey action, Nudge included.
+FULL = ['send', 'pulse', 'clear', None, None,
+        'play', 'listen', 'top', 'show', None,
+        'next', 'phrase', 'again', None, None]
+CARDS['gallery-4-hotkeys'] = page(f'''
+<div style="position:absolute;left:110px;top:150px;width:840px">
+  <p class="eb">Every shortcut on a key</p>
+  <h1 class="head">Play, pause, listen.<br><em>All a tap away.</em></h1>
+  <p class="sub">Tellie's shortcuts work from any app, so Stream Deck's built-in Hotkey action runs the prompter while you stay on camera.</p>
+  <p class="sub" style="margin-top:26px;max-width:880px">With Nudge, tap to hear your next words.</p>
+  <p class="fine">Nudge is part of Tellie Pro.</p>
+</div>
+<div style="position:absolute;left:1010px;top:200px">{deck_mixed(FULL, press='next', scale=1.1)}</div>
+''', '''.hk svg{position:absolute;left:37px;top:24px;width:44px;height:44px}
+.hk .bar{position:absolute;left:39px;top:9px;width:40px;height:5px;border-radius:3px;background:#9B6AAB}
+.hk span{bottom:28px;font-size:16px}
+.hk small{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:15px;font-weight:600;color:#a1a1a6}
+.fine{font-size:24px;color:#6e6e73;margin-top:30px}''')
 
 
 def render(name, html):
