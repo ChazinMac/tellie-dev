@@ -32,6 +32,8 @@ Requires the Tellie app for macOS 14 or later, free to download at tellieapp.com
 
 - Website: https://tellieapp.com/?via=mkt-streamdeck
 - Support: https://tellieapp.com/help?via=mkt-streamdeck
+- Related Download (the Tellie app): https://tellieapp.com/api/download?via=mkt-streamdeck
+- Privacy Policy: https://tellieapp.com/privacy
 
 ## Category and tags
 
