@@ -35,8 +35,9 @@ Requires the Tellie app for macOS 14 or later, free to download at tellieapp.com
 
 Category: Productivity (or Streaming). Tags: teleprompter, prompter, script, notch, macOS, streaming, presenting.
 
-## Assets still to make (sizes from Elgato's guidelines)
+## Assets (sizes from Elgato's guidelines)
 
-- App icon: 288 x 288 PNG, no text or links. `com.tellieapp.tellie.sdPlugin/imgs/plugin/marketplace.png` already is this.
-- Thumbnail: 1920 x 960 PNG.
-- Gallery: at least 3 (up to 10) PNGs at 1920 x 960; an optional MP4 video. Suggested shots: the notch prompter over an OBS scene with the stream preview showing nothing; a Stream Deck with the three Tellie keys; a Pulse "Live in 5" row in the notch.
+- App icon: 288 x 288 PNG, no text or links: `com.tellieapp.tellie.sdPlugin/imgs/plugin/marketplace.png`.
+- Thumbnail: 1920 x 960 PNG: `marketplace/thumbnail.png`.
+- Gallery, in this order (1920 x 960 PNG each): `marketplace/gallery-1-ad-lib.png`, `marketplace/gallery-2-invisible.png`, `marketplace/gallery-3-keys.png`.
+- To change the art, edit `marketplace/build.py` or `marketplace/src/cards.css` and run `python3 marketplace/build.py`.
