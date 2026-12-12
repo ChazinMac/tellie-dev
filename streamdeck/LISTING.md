@@ -22,6 +22,8 @@ Buttons in this plugin:
 - Pulse: one press posts a status line you choose, such as "Live in 5" or "Next: Q&A", with an optional link.
 - Clear Notch: wipes the notch clean between segments.
 
+More keys with Stream Deck's built-in Hotkey action: ⌘⇧P play or pause, ⌘⇧M listening on or off, ⌘⇧R back to the top, ⌘⇧E show or hide. With Nudge (Tellie Pro), F8 says your next words in your earbuds, F9 a key phrase, F7 says it again.
+
 "Love it. It has replaced the built-in Elgato prompter app since yours actually listens to my words and also lets me speak more freely in between the scripted sentences." Marcus, Online educator
 
 Requires the Tellie app for macOS 14 or later, free to download at tellieapp.com. Everything runs on your Mac: the plugin sends nothing over the network.

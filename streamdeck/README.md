@@ -12,9 +12,21 @@ Stream Deck buttons for [Tellie](https://tellieapp.com/?via=mkt-streamdeck), the
 
 Each press opens a local `tellie://` link in the background, so Tellie never takes focus from your stream or your slides. The key flashes a check on success and a warning triangle if Tellie is not installed or there is nothing to send.
 
-## Not included yet: Play / Pause
+## More keys with Stream Deck's Hotkey action
 
-A "start reading" or "pause" button needs a new verb in the Tellie app (for example `tellie://play` and `tellie://pause`). Today the app reserves `play` and ignores it, so this plugin does not ship a button that would do nothing.
+Tellie's keyboard shortcuts are global, so Stream Deck's built-in **Hotkey** action (System category) can fire them from any app:
+
+| Shortcut | What it does |
+| --- | --- |
+| ⌘⇧P | Play or pause the prompter |
+| ⌘⇧M | Listening (Voice Follow) on or off |
+| ⌘⇧R | Back to the top |
+| ⌘⇧E | Show or hide the prompter |
+| F8 | Nudge: your next words in your earbuds (Tellie Pro, during a Nudge take) |
+| F9 | Nudge: a key phrase |
+| F7 | Nudge: hear it again |
+
+The Nudge keys are the defaults; if you changed them in Tellie's Settings, use yours.
 
 ## Build
 
