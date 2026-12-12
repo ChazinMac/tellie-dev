@@ -1,0 +1,32 @@
+{
+  "name": "tellie-pulse",
+  "displayName": "Tellie Pulse",
+  "version": "1.0.0",
+  "description": "Claude pulses what it's doing to your Mac notch: live status, clickable PR and preview links, and a quiet tap when a long task finishes or needs you. Needs the free Tellie app for macOS.",
+  "author": {
+    "name": "Steve Chazin",
+    "url": "https://tellieapp.com/?via=mkt-claude"
+  },
+  "homepage": "https://tellieapp.com/?via=mkt-claude",
+  "documentationUrl": "https://tellieapp.com/developers?via=mkt-claude",
+  "supportUrl": "https://github.com/ChazinMac/tellie-dev/issues",
+  "privacyPolicyUrl": "https://tellieapp.com/privacy",
+  "termsOfServiceUrl": "https://tellieapp.com/terms",
+  "repository": "https://github.com/ChazinMac/tellie-dev",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "tellie",
+    "notch",
+    "macos",
+    "status",
+    "notifications",
+    "agents",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}
