@@ -10,18 +10,11 @@ Claude pulses by opening local `tellie://` links with `open -g`, so nothing take
 
 ## Requirements
 
-macOS with [Tellie](https://tellieapp.com/?via=mkt-claude) installed. The developer surface (every `tellie://` verb, the MCP server and the CLI) is free.
+macOS with [Tellie](https://tellieapp.com/?via=mkt-claude) installed. Every `tellie://` link the skill uses is part of Tellie's free developer surface.
 
 ## Want it fully automatic?
 
-The full Tellie Pulse plugin adds the Tellie MCP server and background hooks: a quiet "Claude finished" after any turn of 45 seconds or more, an attention row when Claude Code needs you, and your line cleared when you start typing again. Install it from the Tellie marketplace:
-
-```bash
-claude plugin marketplace add ChazinMac/tellie-dev
-claude plugin install tellie-pulse@tellie
-```
-
-If you add the full plugin, you can remove this one, since the full plugin carries the same skill.
+The full **Tellie Pulse** plugin, in the Tellie marketplace, adds background notices on top of this skill: a quiet "Claude finished" after any long turn, an attention row when Claude Code needs you, and your line cleared when you start typing again. If you add it, you can remove this one, since it carries the same skill.
 
 ## Privacy
 
@@ -29,6 +22,6 @@ Everything stays on your Mac. The skill opens local `tellie://` links; nothing i
 
 ## Maintainers
 
-This folder is the skills-only build submitted to Anthropic's plugin directory, which accepts hooks, local MCP servers and bundled scripts only from Verified organizations. The full plugin lives in `plugins/tellie-pulse/`. When you change the skill there, carry the change here too (this copy speaks `tellie://` links instead of MCP tools).
+This folder is the skills-only build submitted to Anthropic's plugin directory. The full plugin lives in `plugins/tellie-pulse/`. When you change the skill there, carry the change here too (this copy speaks `tellie://` links). Keep this folder free of setup steps for anything outside the skill itself; the directory checks for that.
 
 More: <https://tellieapp.com/developers?via=mkt-claude>

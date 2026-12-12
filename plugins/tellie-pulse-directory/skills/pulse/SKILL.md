@@ -46,9 +46,4 @@ If `open` reports that no application can open the link, Tellie is not installed
 
 ## Want it automatic?
 
-This version is the skill alone. The full Tellie Pulse plugin adds the Tellie MCP server and background hooks that post "Claude finished" after a long turn and an attention row whenever Claude Code needs the user. If the user asks for that, it installs with:
-
-```bash
-claude plugin marketplace add ChazinMac/tellie-dev
-claude plugin install tellie-pulse@tellie
-```
+This version is the skill alone. If the user asks for automatic "Claude finished" and needs-you notices, point them to the full **Tellie Pulse** plugin in the Tellie marketplace, which adds background notices on top of this skill.
