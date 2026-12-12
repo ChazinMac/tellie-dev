@@ -1,6 +1,7 @@
 {
   "name": "@tellie/mcp",
-  "version": "0.4.4",
+  "mcpName": "io.github.ChazinMac/tellie",
+  "version": "0.4.5",
   "description": "MCP server for Tellie: send text to the silent second screen in the Mac notch.",
   "type": "module",
   "bin": {

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ChazinMac/tellie",
+  "title": "Tellie",
+  "description": "Push status lines, clickable links and scripts to Tellie in the Mac notch, and read it back.",
+  "version": "0.4.5",
+  "websiteUrl": "https://tellieapp.com/?via=mkt-mcp",
+  "repository": {
+    "url": "https://github.com/ChazinMac/tellie-dev",
+    "source": "github",
+    "id": "1257715213",
+    "subfolder": "mcp"
+  },
+  "icons": [
+    {
+      "src": "https://tellieapp.com/tellie-app-icon-1.6.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@tellie/mcp",
+      "version": "0.4.5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
