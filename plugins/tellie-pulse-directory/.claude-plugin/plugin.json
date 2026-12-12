@@ -1,0 +1,20 @@
+{
+  "name": "tellie-pulse",
+  "version": "1.0.0",
+  "description": "Claude pulses what it's doing to your Mac notch: a live status line and every PR, preview and deploy as a clickable row. Needs the free Tellie app for macOS.",
+  "author": {
+    "name": "Steve Chazin",
+    "url": "https://tellieapp.com/?via=mkt-claude"
+  },
+  "homepage": "https://tellieapp.com/?via=mkt-claude",
+  "repository": "https://github.com/ChazinMac/tellie-dev",
+  "license": "MIT",
+  "keywords": [
+    "tellie",
+    "notch",
+    "macos",
+    "status",
+    "notifications",
+    "agents"
+  ]
+}
