@@ -28,6 +28,8 @@ works against any installed Tellie build.
   submitted to Anthropic's plugin directory (no hooks, MCP server or scripts,
   which the directory accepts only from Verified organizations). See
   [plugins/tellie-pulse-directory/README.md](plugins/tellie-pulse-directory/README.md).
+- **`streamdeck/`**: a Stream Deck plugin (Send Clipboard, Pulse, Clear Notch)
+  for the Elgato Marketplace. See [streamdeck/README.md](streamdeck/README.md).
 - **`cookbook/`** — recipes for the notch surface (start with
   [agent lifecycle status](cookbook/agent-lifecycle-status.md)).
 - **[`CHEATSHEET.md`](CHEATSHEET.md)** — copy-paste terminal quick reference

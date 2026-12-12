@@ -1,0 +1,74 @@
+{
+	"Name": "Tellie",
+	"Version": "1.0.0.0",
+	"Author": "Steve Chazin",
+	"Description": "Your script, one press away. Tellie puts your words in the Mac notch, right under your camera. It follows your voice, holds your place while you ad-lib, and stays invisible on stream. One key drops your talking points into the notch, one posts a cue like “Live in 5,” and one clears the stage for your next segment. Works with the free Tellie app for macOS.",
+	"URL": "https://tellieapp.com/?via=mkt-streamdeck",
+	"SupportURL": "https://tellieapp.com/help?via=mkt-streamdeck",
+	"Actions": [
+		{
+			"Name": "Send Clipboard",
+			"UUID": "com.tellieapp.tellie.send-clipboard",
+			"Icon": "imgs/actions/send-clipboard/icon",
+			"Tooltip": "Park the text on your clipboard in the notch, ready to read.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/send-clipboard/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Pulse",
+			"UUID": "com.tellieapp.tellie.pulse",
+			"Icon": "imgs/actions/pulse/icon",
+			"Tooltip": "Post a one-line status to the notch.",
+			"PropertyInspectorPath": "ui/pulse.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/pulse/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Clear Notch",
+			"UUID": "com.tellieapp.tellie.clear",
+			"Icon": "imgs/actions/clear/icon",
+			"Tooltip": "Clear every line and any parked text from the notch.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/clear/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		}
+	],
+	"Category": "Tellie",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "14"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"UUID": "com.tellieapp.tellie"
+}
