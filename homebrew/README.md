@@ -12,19 +12,21 @@ Not yet. Everything about the app itself qualifies, and one rule does not:
 
 **When to revisit:** once there is independent coverage to cite (press reviews, roundups, a big Product Hunt or r/macapps showing), or once users file requests for a cask. A submission by a user, not the author, is held to the lower bar.
 
-## What works now: our own tap
+## Live now: our own tap
 
-Homebrew's own docs point software that does not meet the official bar to a third-party tap. With a public repo named `ChazinMac/homebrew-tap` holding `Casks/tellie.rb`, anyone can run:
+[ChazinMac/homebrew-tap](https://github.com/ChazinMac/homebrew-tap) holds `Casks/tellie.rb` (a copy of the one here). Anyone can run:
 
 ```bash
-brew install --cask chazinmac/tap/tellie
+brew tap chazinmac/tap
+brew trust chazinmac/tap
+brew install --cask tellie
 ```
 
-That is one command, it auto-updates through Sparkle like the DMG does, and `brew upgrade` picks up new versions once the cask is bumped. Link it from the site as `https://tellieapp.com/?via=mkt-brew`.
+`brew trust` is a one-time step Homebrew 7 and later requires before loading any third-party tap. Checked on Homebrew 7.0.21: `brew audit --cask --online` passes, `brew fetch` verifies the checksum, and `brew livecheck` reads 1.7.6 from the appcast. Link it from the site as `https://tellieapp.com/?via=mkt-brew`.
 
 ## Each release
 
-Bump `version` and `sha256` in the tap's `Casks/tellie.rb`:
+Bump `version` and `sha256` in the tap's `Casks/tellie.rb` (and in this copy):
 
 ```bash
 shasum -a 256 Tellie-<version>.dmg

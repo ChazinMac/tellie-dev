@@ -5,7 +5,7 @@ cask "tellie" do
   url "https://tellieapp.com/Tellie-#{version}.dmg"
   name "Tellie"
   desc "Voice-following teleprompter in the notch"
-  homepage "https://tellieapp.com/"
+  homepage "https://tellieapp.com/?via=mkt-brew"
 
   livecheck do
     url "https://tellieapp.com/appcast.xml"
