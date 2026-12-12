@@ -65,5 +65,22 @@ absolute path to `mcp/index.mjs`:
 Then ask Claude, in Claude Desktop: *"Send 'testing one two three' to Tellie."*
 It should call `send_to_tellie` and the text should appear in your notch.
 
-> Once published, this becomes `npx -y @tellie/mcp` instead of a hardcoded
-> path, so users won't need a local checkout.
+## Listed in the MCP Registry
+
+This server is published to the official [MCP Registry](https://registry.modelcontextprotocol.io)
+as `io.github.ChazinMac/tellie`, so MCP clients and directories that read the
+registry can find and install it by name. Get Tellie itself at
+<https://tellieapp.com/?via=mkt-mcp>.
+
+### Maintainers: publishing a new version
+
+`server.json` (in this folder) is the registry entry. Its `version` and
+`packages[0].version` must match `package.json`, and `package.json` must keep
+`"mcpName": "io.github.ChazinMac/tellie"` (the registry checks it on npm).
+
+```bash
+cd mcp
+npm publish --access public          # the registry only stores metadata; npm comes first
+mcp-publisher login github           # one-time device login as ChazinMac
+mcp-publisher publish                # reads ./server.json
+```
