@@ -1,32 +1,40 @@
 # Tellie for Stream Deck
 
-Stream Deck buttons for [Tellie](https://tellieapp.com/?via=mkt-streamdeck), the teleprompter that lives in your Mac notch. Tellie follows your voice, waits while you ad-lib, and stays invisible to OBS, Zoom and screen recording, so your script is right under the camera and nowhere on stream.
+Run your teleprompter from your Stream Deck. [Tellie](https://tellieapp.com/?via=mkt-streamdeck) is the Mac teleprompter that sits in your notch, right under your camera: it follows your voice, waits while you ad-lib, and stays invisible to OBS, Zoom and screen recording. These keys play and pause it, turn Voice Follow on and off, change the speed and text size, jump between sections, and light up so you can see what Tellie is doing at a glance.
 
-## Buttons
+## Keys
 
-| Button | What it does | tellie:// verb |
+**Prompter keys** (Tellie 1.8 or later, Tellie Pro). A key lights up while its thing is happening: Play turns orange and shows Pause while the prompter scrolls, Voice Follow turns green while Tellie listens.
+
+| Key | What it does | tellie:// command |
 | --- | --- | --- |
-| Send Clipboard | Parks the text on your clipboard in the notch, ready to read. | `send` |
-| Pulse | Posts the one-line status you set in the button's settings ("Live in 5"), with an optional link and an optional orange attention pulse. | `update` |
-| Clear Notch | Clears every line and any parked text. | `dismiss` |
+| Play / Pause | Opens the prompter if it is closed and starts the scroll; press again to pause. | `play`, `pause` |
+| Voice Follow | Tellie follows your voice, or stops. Green while listening. | `listen?state=on/off` |
+| Back to Top | Back to the top of the script. | `top` |
+| Show Prompter | Opens or closes the prompter. | `show`, `hide` |
+| Unpin | Floats the prompter free of the notch; press again to pin it back. | `unpin`, `pin` |
+| Faster / Slower | Scroll speed up or down 10. The key shows the new speed. | `faster`, `slower` |
+| Bigger Text / Smaller Text | Text 2 points bigger or smaller. The key shows the new size. | `bigger`, `smaller` |
+| Next Section / Previous Section | Jump between the sections of your script. | `next-section`, `previous-section` |
+| Next Document / Previous Document | The next or previous script in your script folder. The key shows "2 of 5". | `next-document`, `previous-document` |
+| Nudge | Your next line, a key phrase, the last words again, or one sentence back, in your earbuds (pick one in the key's settings; during a take with Nudge on). | `nudge?ask=…` |
 
-Each press opens a local `tellie://` link in the background, so Tellie never takes focus from your stream or your slides. The key flashes a check on success and a warning triangle if Tellie is not installed or there is nothing to send.
+**Notch keys** (free). For before you go live.
 
-## More keys with Stream Deck's Hotkey action
+| Key | What it does | tellie:// command |
+| --- | --- | --- |
+| Send Selection | Sends the text you have selected in any app to the notch, ready to read (the same as Tellie's ⌃⌥⌘T). | `send-selection` |
+| Send Clipboard | Parks the text on your clipboard in the notch. | `send` |
+| Pulse | Posts a status line you set in the key's settings ("Live in 5"), with an optional link. | `update` |
+| Clear Notch | Clears every line and any parked text from the notch. | `dismiss` |
 
-Tellie's keyboard shortcuts are global, so Stream Deck's built-in **Hotkey** action (System category) can fire them from any app:
+Every press opens a local `tellie://` link in the background, so Tellie never takes focus from your stream or your slides. The keys light from Tellie's local `~/Library/Application Support/Tellie/state.json`; nothing goes over the network.
 
-| Shortcut | What it does |
-| --- | --- |
-| ⌘⇧P | Play or pause the prompter |
-| ⌘⇧M | Listening (Voice Follow) on or off |
-| ⌘⇧R | Back to the top |
-| ⌘⇧E | Show or hide the prompter |
-| F8 | Nudge: your next words in your earbuds (Tellie Pro, during a Nudge take) |
-| F9 | Nudge: a key phrase |
-| F7 | Nudge: hear it again |
+**Pricing.** Every Tellie download includes Tellie Pro free for 10 days. After that Tellie stays free as a basic teleprompter and the notch keys keep working; the prompter keys gray out with a lock until you get Tellie Pro ($29 once, no subscription). On a Tellie older than 1.8 a prompter key says "Needs Tellie 1.8".
 
-The Nudge keys are the defaults; if you changed them in Tellie's Settings, use yours.
+## Key art
+
+The key images are drawn in code, in the style of Tellie's own prompter buttons: `marketplace/keys.py` holds every drawing, and `python3 marketplace/write_keys.py` rewrites `com.tellieapp.tellie.sdPlugin/imgs/actions/*` and checks each SVG strictly (Stream Deck refuses an SVG with a repeated attribute, which browsers forgive).
 
 ## Build
 
