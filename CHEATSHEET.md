@@ -65,6 +65,36 @@ open -g "tellie://clear?source=demo"   # remove one source's line
 open -g "tellie://dismiss"             # clear everything back to the bare notch
 ```
 
+## Drive the prompter (Tellie 1.8, Tellie Pro)
+
+Everything the global shortcuts do, from the terminal. These are Tellie Pro,
+the same rule as the global shortcuts; without Pro, Tellie shows a short note
+instead. An older Tellie ignores them.
+
+```bash
+open -g "tellie://play"                # open the prompter if closed, then scroll
+open -g "tellie://pause"
+open -g "tellie://play-pause"          # toggle (prompter must be open)
+open -g "tellie://top"                 # back to the top
+open -g "tellie://show"                # also hide, show-hide
+open -g "tellie://listen?state=on"     # Voice Follow on (state=off, or none to toggle)
+open -g "tellie://faster"              # speed +10 (slower = -10)
+open -g "tellie://bigger"              # text +2 pt (smaller = -2)
+open -g "tellie://next-section"        # also previous-section
+open -g "tellie://next-document"       # next script in the open folder (also previous-document)
+open -g "tellie://unpin"               # float free of the notch (pin puts it back)
+open -g "tellie://nudge?ask=line"      # Nudge: line, key, again or back
+open -g "tellie://send-selection"      # selected text to the notch (free)
+```
+
+Same thing with the CLI: `tellie play`, `tellie listen on`, `tellie nudge line`.
+See what the prompter is doing:
+
+```bash
+tellie status                          # ends with "Prompter: open, playing, ..."
+tellie status --json | jq .prompter    # open, playing, listening, unpinned, pro, speed, fontSize, document, documents
+```
+
 ## Encoding cheatsheet
 
 | char | encode | | char | encode |

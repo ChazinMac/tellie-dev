@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// tellie — command-line tool for Tellie's silent second screen (the Mac
+// tellie: command-line tool for Tellie's silent second screen (the Mac
 // notch). Thin wrapper over the public `tellie://` URL scheme, so it works
 // against any installed Tellie build and needs no private API. It builds
-// the URL (encoding handled for you) and `open`s it. Steve 2026-06-02.
+// the URL (encoding handled for you) and `open -g`s it. Steve 2026-06-02.
 //
-// Commands (today): send, dismiss. update/flash land once the Mac app
-// ships those URL actions (see TELLIE-FOR-DEVS-SPEC.md).
+// Notch commands (update, flash, send, clear) are free. The prompter
+// commands (play, pause, listen, nudge...) need Tellie 1.8 and are Tellie Pro,
+// the same rule as the global shortcuts (Steve 2026-12-18).
 
 import { execFile, execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
@@ -14,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import os from "node:os";
 import path from "node:path";
 
-const HELP = `tellie — push to Tellie's notch (the silent second screen)
+const HELP = `tellie: push to Tellie's notch (the silent second screen) and drive the prompter
 
 USAGE
   tellie update <text> [--source NAME] [--icon SYMBOL] [--attention] [--link URL] [--app BUNDLE_ID] [--feed PATH]
@@ -26,6 +27,8 @@ USAGE
   tellie setup  lmstudio [--off]
   tellie status [--json]
   tellie log    [--source NAME] [--since 1h] [--day YYYY-MM-DD] [--limit N] [--json]
+  tellie send-selection
+  tellie <prompter command>          (see PROMPTER below)
   tellie --help
 
   update  set/replace a glanceable status line (stays until changed)
@@ -37,8 +40,34 @@ USAGE
           share one feed across Macs or a team). "setup lmstudio" registers
           Tellie as an MCP server so a local tool-calling model can push to the
           notch. Undo either with --off. Free.
-  status  read the LIVE notch state (the current roster). Free.
+  status  read the LIVE notch state (the current roster) and what the
+          prompter is doing. Free.
   log     read the notch history (Tellie Pro records it). Pro.
+  send-selection  send the text selected in the app you are in to the notch,
+          like the Control-Option-Command-T shortcut. Free. Needs Tellie 1.8.
+
+PROMPTER (Tellie 1.8 or later, Tellie Pro)
+  Drive the prompter itself from a script, a Stream Deck or an agent. These
+  are Tellie Pro, the same rule as the global shortcuts (every download gets
+  them during the free trial). Without Pro, Tellie shows a short note instead.
+
+  tellie play                  open the prompter if it is closed, then scroll
+  tellie pause                 stop the scroll where it is
+  tellie play-pause            toggle the scroll (the prompter must be open)
+  tellie top                   back to the top of the script
+  tellie show | hide | show-hide       open, close or toggle the prompter
+  tellie listen [on|off]       Voice Follow: toggle it, or set it on or off
+  tellie faster | slower       scroll speed up or down 10 (10 to 200)
+  tellie bigger | smaller      text 2 points bigger or smaller (14 to 48)
+  tellie next-section | previous-section     jump between the script's sections
+  tellie next-document | previous-document   the next or previous script in
+                               the open script folder
+  tellie unpin | pin           float the prompter free of the notch, or put it back
+  tellie nudge line|key|again|back   Nudge: your next line, a key phrase, the
+                               last words again, or one sentence back
+
+  Check the result with "tellie status": it shows whether the prompter is
+  open, playing and listening, its speed, text size and document.
 
 EXAMPLES
   tellie update "Building project…" --source Claude --icon hammer
@@ -51,6 +80,10 @@ EXAMPLES
   tellie clear
 
   tellie status --json | jq '.roster[].source'
+  tellie status --json | jq '.prompter.playing'
+  tellie play
+  tellie listen on
+  tellie nudge line
   tellie log --source CI --since 6h
   tellie log --json | jq '.[] | select(.attention)'
 
@@ -81,6 +114,34 @@ NOTES
 const TELLIE_DIR = path.join(os.homedir(), "Library", "Application Support", "Tellie");
 const STATE_PATH = path.join(TELLIE_DIR, "state.json");
 const LOG_DIR = path.join(TELLIE_DIR, "PulseLog");
+
+// The prompter-control commands Tellie 1.8 added (Pro). Each maps 1:1 to a
+// tellie:// host of the same name; see INTEGRATIONS.md in the app repo.
+const PROMPTER_VERBS = new Set([
+  "play", "pause", "play-pause", "top", "show", "hide", "show-hide",
+  "listen", "faster", "slower", "bigger", "smaller",
+  "next-section", "previous-section", "next-document", "previous-document",
+  "unpin", "pin", "nudge",
+]);
+const NUDGE_ASKS = ["line", "key", "again", "back"];
+
+function readStateFile() {
+  if (!existsSync(STATE_PATH)) return null;
+  try { return JSON.parse(readFileSync(STATE_PATH, "utf8")); } catch { return null; }
+}
+
+// One plain-English line for state.json's `prompter` block (Tellie 1.8+).
+function describePrompter(p) {
+  if (!p || typeof p !== "object") return null;
+  if (!p.open) return "Prompter: closed";
+  const parts = [p.playing ? "playing" : "paused"];
+  parts.push(p.listening ? "Voice Follow on" : "Voice Follow off");
+  if (p.unpinned) parts.push("unpinned");
+  if (typeof p.speed === "number") parts.push(`speed ${Math.round(p.speed)}`);
+  if (typeof p.fontSize === "number") parts.push(`text ${Math.round(p.fontSize)} pt`);
+  if (p.documents > 0 && p.document > 0) parts.push(`document ${p.document} of ${p.documents}`);
+  return `Prompter: open, ${parts.join(", ")}`;
+}
 
 function dayKey(date) {
   const p = (n) => String(n).padStart(2, "0");
@@ -298,6 +359,8 @@ async function main() {
         limit: { type: "string" },
         off: { type: "boolean" },
         settings: { type: "string" },
+        state: { type: "string" },
+        ask: { type: "string" },
         help: { type: "boolean", short: "h" },
       },
     });
@@ -405,6 +468,47 @@ async function main() {
     if (state.parkedSend) {
       process.stdout.write(`\n(parked send from ${state.parkedSend.source}: ${state.parkedSend.preview})\n`);
     }
+    const prompterLine = describePrompter(state.prompter);
+    if (prompterLine) {
+      process.stdout.write(`\n${prompterLine}\n`);
+      if (state.prompter.pro === false) {
+        process.stdout.write("(Prompter commands need Tellie Pro.)\n");
+      }
+    }
+    return;
+  }
+
+  if (cmd === "send-selection") {
+    // Free, like the Control-Option-Command-T shortcut it stands in for (1.8).
+    await openTellie("tellie://send-selection");
+    return;
+  }
+
+  if (PROMPTER_VERBS.has(cmd)) {
+    let url = `tellie://${cmd}`;
+    if (cmd === "listen") {
+      // `tellie listen` toggles; `tellie listen on|off` (or --state) sets it.
+      const want = String(positionals[1] || values.state || "").trim().toLowerCase();
+      if (want) {
+        if (want !== "on" && want !== "off") fail('listen takes "on" or "off" (or nothing, to toggle).');
+        url += `?state=${want}`;
+      }
+    } else if (cmd === "nudge") {
+      const ask = String(positionals[1] || values.ask || "").trim().toLowerCase();
+      if (!NUDGE_ASKS.includes(ask)) fail(`nudge needs one of: ${NUDGE_ASKS.join(", ")}. Example: tellie nudge line`);
+      url += `?ask=${ask}`;
+    } else if (positionals.length > 1) {
+      fail(`${cmd} takes no text. See --help.`);
+    }
+    await openTellie(url);
+    // A quiet heads-up when the command can't land. Never fails the call, so
+    // scripts and Stream Deck-style remotes keep going.
+    const state = readStateFile();
+    if (state && !state.prompter) {
+      process.stderr.write("tellie: this Tellie does not report a prompter yet. Prompter commands need Tellie 1.8 or later.\n");
+    } else if (state && state.prompter && state.prompter.pro === false) {
+      process.stderr.write("tellie: prompter commands are Tellie Pro. Tellie showed a short note instead.\n");
+    }
     return;
   }
 
@@ -478,7 +582,8 @@ async function main() {
         "   mcp/tellie for the conversation.\n" +
         "4. Ask it to \"call the update_status tool\" and approve the tool call.\n" +
         "   The strip drops into your notch.\n\n" +
-        "Three tools are exposed: update_status, flash_status, send_to_tellie.\n" +
+        "Tools include update_status, flash_status, send_to_tellie, read_notch,\n" +
+        "and (Tellie 1.8, Pro) control_prompter.\n" +
         "Undo anytime: tellie setup lmstudio --off\n");
       return;
     }

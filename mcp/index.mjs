@@ -2,11 +2,11 @@
 // Tellie MCP server.
 //
 // Exposes Tellie's silent second screen (the Mac notch) to MCP-aware AI
-// clients like Claude Desktop. v0 has one tool, send_to_tellie, which
-// wraps the existing `tellie://send` URL scheme (the same surface the
-// Send to Tellie hotkey and INTEGRATIONS.md document). No private API:
-// it just `open`s a tellie:// URL, so it works against any installed
-// Tellie build. Steve 2026-06-02.
+// clients like Claude Desktop: push status lines, send a script, read the
+// notch back, and (Tellie 1.8, Pro) drive the prompter itself. Every tool
+// wraps the public `tellie://` URL scheme documented in INTEGRATIONS.md.
+// No private API: it just `open -g`s a tellie:// URL, so it works against
+// any installed Tellie build. Steve 2026-06-02.
 //
 // Run: node index.mjs   (speaks MCP over stdio)
 // Wire into Claude Desktop: see README.md.
@@ -47,6 +47,21 @@ function readState() {
   if (!existsSync(STATE_PATH)) return null;
   try { return JSON.parse(readFileSync(STATE_PATH, "utf8")); } catch { return null; }
 }
+
+// One plain-English line for state.json's `prompter` block (Tellie 1.8+).
+function describePrompter(p) {
+  if (!p || typeof p !== "object") return null;
+  if (!p.open) return "Prompter: closed";
+  const parts = [p.playing ? "playing" : "paused"];
+  parts.push(p.listening ? "Voice Follow on" : "Voice Follow off");
+  if (p.unpinned) parts.push("unpinned");
+  if (typeof p.speed === "number") parts.push(`speed ${Math.round(p.speed)}`);
+  if (typeof p.fontSize === "number") parts.push(`text ${Math.round(p.fontSize)} pt`);
+  if (p.documents > 0 && p.document > 0) parts.push(`document ${p.document} of ${p.documents}`);
+  return `Prompter: open, ${parts.join(", ")}`;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function readLogEntries({ source, sinceHours, limit }) {
   const sinceSec = (sinceHours || 24) * 3600;
@@ -271,10 +286,14 @@ server.registerTool(
     title: "Read the Tellie notch (live)",
     description:
       "Read what's currently on the user's notch: the live status roster " +
-      "(each source's current line) and any parked send. Lets you check " +
-      "whether another agent is already reporting, avoid duplicate work, or " +
-      "react to the current state. Reads a local snapshot file; no effect on " +
-      "the notch. Always available (free).",
+      "(each source's current line), any parked send, and (Tellie 1.8+) a " +
+      "`prompter` block saying what the prompter is doing: open, playing, " +
+      "listening (Voice Follow), unpinned, speed, fontSize, document and " +
+      "documents (which script of the open folder; 0 when none), and pro " +
+      "(whether control_prompter will answer). Lets you check whether another " +
+      "agent is already reporting, avoid duplicate work, or react to the " +
+      "current state. Never contains script text. Reads a local snapshot " +
+      "file; no effect on the notch. Always available (free).",
     inputSchema: {},
   },
   async () => {
@@ -282,8 +301,101 @@ server.registerTool(
     if (!state) {
       return { content: [{ type: "text", text: "Notch state unavailable (is Tellie running?)." }] };
     }
-    return { content: [{ type: "text", text: JSON.stringify(state, null, 2) }] };
+    const summary = describePrompter(state.prompter);
+    const text = (summary ? summary + "\n\n" : "") + JSON.stringify(state, null, 2);
+    return { content: [{ type: "text", text }] };
   }
+);
+
+// The prompter-control commands Tellie 1.8 added. Each maps 1:1 to a
+// tellie:// host of the same name (see INTEGRATIONS.md in the app repo).
+// Tellie Pro, the same rule as the global shortcuts (Steve 2026-12-18).
+const PROMPTER_COMMANDS = [
+  "play", "pause", "play-pause", "top", "show", "hide", "show-hide",
+  "listen", "faster", "slower", "bigger", "smaller",
+  "next-section", "previous-section", "next-document", "previous-document",
+  "unpin", "pin", "nudge",
+];
+
+server.registerTool(
+  "control_prompter",
+  {
+    title: "Control the Tellie prompter",
+    description:
+      "Drive Tellie's teleprompter itself (needs Tellie 1.8 or later, and " +
+      "Tellie Pro, the same rule as Tellie's global shortcuts; without Pro, " +
+      "Tellie shows the user a short note instead and nothing changes). " +
+      "Commands: play (opens the prompter if closed, then scrolls), pause, " +
+      "play-pause (toggle; prompter must be open), top (back to the start), " +
+      "show / hide / show-hide (open or close the prompter), listen (Voice " +
+      "Follow; pass state 'on' or 'off' to set it, omit to toggle; does " +
+      "nothing until Voice Follow is set up in Tellie's Settings), faster / " +
+      "slower (speed up or down 10, range 10 to 200), bigger / smaller (text " +
+      "2 points, range 14 to 48), next-section / previous-section (prompter " +
+      "must be open), next-document / previous-document (the next script in " +
+      "the open script folder), unpin / pin (float the prompter free of the " +
+      "notch, or put it back), nudge (pass ask: 'line' = the next line, " +
+      "'key' = a key phrase, 'again' = the last words again, 'back' = one " +
+      "sentence back; works during a take with Nudge on). Never steals focus. " +
+      "Returns what the prompter is doing afterward.",
+    inputSchema: {
+      command: z.enum(PROMPTER_COMMANDS).describe("Which prompter command to send."),
+      state: z
+        .enum(["on", "off"])
+        .optional()
+        .describe("For 'listen' only: 'on' or 'off' to set Voice Follow. Omit to toggle."),
+      ask: z
+        .enum(["line", "key", "again", "back"])
+        .optional()
+        .describe("For 'nudge' only (required there): line, key, again or back."),
+    },
+  },
+  async ({ command, state, ask }) => {
+    let url = `tellie://${command}`;
+    if (command === "listen" && state) url += `?state=${state}`;
+    if (command === "nudge") {
+      if (!ask) {
+        return { isError: true, content: [{ type: "text", text: "nudge needs ask: line, key, again or back." }] };
+      }
+      url += `?ask=${ask}`;
+    }
+    try {
+      await openTellieURL(url);
+    } catch (err) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Could not reach Tellie: ${String(err)}. Is Tellie installed and running?` }],
+      };
+    }
+    // Tellie rewrites state.json a beat after the prompter changes (and
+    // `play` on a closed prompter waits for it to open), so read back after
+    // a short pause and report what actually happened.
+    await sleep(700);
+    const after = readState();
+    let text = `Sent ${command}${state ? ` ${state}` : ""}${ask ? ` ${ask}` : ""} to Tellie.`;
+    if (after && !after.prompter) {
+      text += " This Tellie does not report a prompter, so it is older than 1.8 and ignored the command. Prompter control needs Tellie 1.8 or later.";
+    } else if (after && after.prompter) {
+      if (after.prompter.pro === false) {
+        text += " Tellie Pro is not active, so Tellie showed the user a short Tellie Pro note and the prompter did not change.";
+      }
+      text += ` ${describePrompter(after.prompter)}.`;
+    }
+    return { content: [{ type: "text", text }] };
+  }
+);
+
+server.registerTool(
+  "send_selection",
+  {
+    title: "Send the selection to Tellie",
+    description:
+      "Send the text the user has selected in the app they are in to Tellie's " +
+      "notch, the same as Tellie's Control-Option-Command-T shortcut. Free. " +
+      "Needs Tellie 1.8 or later. Use only when the user asks for it.",
+    inputSchema: {},
+  },
+  async () => fire("tellie://send-selection", "Asked Tellie to send the current selection to the notch.")
 );
 
 server.registerTool(

@@ -3,7 +3,7 @@
   "name": "io.github.ChazinMac/tellie",
   "title": "Tellie",
   "description": "Push status lines, clickable links and scripts to Tellie in the Mac notch, and read it back.",
-  "version": "0.4.5",
+  "version": "0.5.0",
   "websiteUrl": "https://tellieapp.com/?via=mkt-mcp",
   "repository": {
     "url": "https://github.com/ChazinMac/tellie-dev",
@@ -23,7 +23,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@tellie/mcp",
-      "version": "0.4.5",
+      "version": "0.5.0",
       "transport": {
         "type": "stdio"
       }
