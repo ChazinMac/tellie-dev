@@ -8,7 +8,7 @@ Run your teleprompter from your Stream Deck. [Tellie](https://tellieapp.com/?via
 
 | Key | What it does | tellie:// command |
 | --- | --- | --- |
-| Play / Pause | Opens the prompter if it is closed and starts the scroll; press again to pause. | `play`, `pause` |
+| Play / Pause | Opens the prompter if it is closed and starts the scroll; press again to pause. While Voice Follow listens, your voice drives the scroll, so Play, Faster and Slower rest (the key flashes a warning). | `play`, `pause` |
 | Voice Follow | Tellie follows your voice, or stops. Green while listening. | `listen?state=on/off` |
 | Back to Top | Back to the top of the script. | `top` |
 | Show Prompter | Opens or closes the prompter. | `show`, `hide` |

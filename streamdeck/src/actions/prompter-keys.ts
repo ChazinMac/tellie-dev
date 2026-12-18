@@ -10,7 +10,9 @@ export class PlayPause extends PrompterKey {
 	protected override isOn(s: PrompterSnapshot): boolean {
 		return s.playing;
 	}
-	protected urlFor(s: PrompterSnapshot | null): string {
+	protected urlFor(s: PrompterSnapshot | null): string | undefined {
+		// While Voice Follow listens, your voice drives the scroll (Tellie dims its own Play button).
+		if (s?.listening) return undefined;
 		return tellieURL(s?.playing ? "pause" : "play");
 	}
 }
@@ -82,8 +84,8 @@ type NudgeSettings = {
 @action({ UUID: "com.tellieapp.tellie.faster" })
 export class Faster extends PrompterKey {
 	protected readonly folder = "faster";
-	protected urlFor(): string {
-		return tellieURL("faster");
+	protected urlFor(s: PrompterSnapshot | null): string | undefined {
+		return s?.listening ? undefined : tellieURL("faster");
 	}
 	protected override pressTitle(s: PrompterSnapshot): string | undefined {
 		return s.speed === undefined ? undefined : `Speed ${Math.round(s.speed)}`;
@@ -94,8 +96,8 @@ export class Faster extends PrompterKey {
 @action({ UUID: "com.tellieapp.tellie.slower" })
 export class Slower extends PrompterKey {
 	protected readonly folder = "slower";
-	protected urlFor(): string {
-		return tellieURL("slower");
+	protected urlFor(s: PrompterSnapshot | null): string | undefined {
+		return s?.listening ? undefined : tellieURL("slower");
 	}
 	protected override pressTitle(s: PrompterSnapshot): string | undefined {
 		return s.speed === undefined ? undefined : `Speed ${Math.round(s.speed)}`;
