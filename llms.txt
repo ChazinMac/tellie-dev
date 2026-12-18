@@ -17,8 +17,23 @@ The full, always-current agent manual is hosted at https://tellieapp.com/llms.tx
 
 ## Packages
 
-- `@tellie/cli` — the `tellie` command-line tool (`update` / `flash` / `send` / `clear` / `status` / `log`, the Claude Code hook, the shared fleet feed)
-- `@tellie/mcp` — an MCP server so MCP-aware AI clients (Claude Desktop, Cursor, etc.) can push to the notch
+- `@tellie/cli`: the `tellie` command-line tool (`update` / `flash` / `send` / `clear` / `status` / `log`, the Claude Code hook, the shared fleet feed, and the prompter commands)
+- `@tellie/mcp`: an MCP server so MCP-aware AI clients (Claude Desktop, Cursor, etc.) can push to the notch, read it back (`read_notch`), and drive the prompter (`control_prompter`)
+
+## Prompter control (Tellie 1.8 or later, Tellie Pro)
+
+Agents can drive the teleprompter itself, not just the notch. These are Tellie Pro, the same rule as Tellie's global shortcuts; without Pro, Tellie shows the user a short note and nothing changes. Always open with `open -g` so Tellie never takes focus.
+
+- `tellie://play`, `pause`, `play-pause`, `top`: scroll control (`play` opens a closed prompter first)
+- `tellie://show`, `hide`, `show-hide`: open or close the prompter
+- `tellie://listen` (`?state=on` or `?state=off`): Voice Follow
+- `tellie://faster`, `slower` (speed by 10, 10 to 200); `bigger`, `smaller` (text by 2 pt, 14 to 48)
+- `tellie://next-section`, `previous-section`, `next-document`, `previous-document`
+- `tellie://unpin`, `pin`: float the prompter free of the notch, or put it back
+- `tellie://nudge?ask=line|key|again|back`: Nudge
+- `tellie://send-selection`: the selected text to the notch (free)
+
+Read the result from `~/Library/Application Support/Tellie/state.json`, whose `prompter` block has `open`, `playing`, `listening`, `unpinned`, `pro`, `speed`, `fontSize`, `document` and `documents` (never script text). CLI: `tellie play`, `tellie status`. MCP: `control_prompter`, `read_notch`.
 
 ## The story
 

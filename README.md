@@ -6,19 +6,23 @@
 
 Developer tools for [Tellie](https://tellieapp.com/developers), the silent second screen
 that lives in the Mac notch. Push a glanceable status to the notch (and read it
-back) from your terminal, a script, CI, or an AI agent.
+back) from your terminal, a script, CI, or an AI agent. With Tellie 1.8 and
+Tellie Pro, the same tools also drive the teleprompter itself (play, pause,
+Voice Follow, speed, sections, Nudge).
 
 All of this wraps Tellie's public `tellie://` URL scheme (no private API), so it
 works against any installed Tellie build.
 
 ## Packages
 
-- **`cli/`** — the `tellie` command-line tool (`@tellie/cli`): `update` / `flash`
+- **`cli/`**: the `tellie` command-line tool (`@tellie/cli`): `update` / `flash`
   / `send` / `clear` / `status` / `log`, the one-command Claude Code hook
-  (`setup claude-code`), and the shared fleet feed (`--feed` / `--origin`). See
-  [cli/README.md](cli/README.md).
-- **`mcp/`** — an MCP server (`@tellie/mcp`) so MCP-aware AI clients (Claude
-  Desktop, Cursor, etc.) can push to Tellie. See [mcp/README.md](mcp/README.md).
+  (`setup claude-code`), the shared fleet feed (`--feed` / `--origin`), and the
+  prompter commands (`play`, `pause`, `listen`, `nudge` and more; Tellie 1.8,
+  Pro). See [cli/README.md](cli/README.md).
+- **`mcp/`**: an MCP server (`@tellie/mcp`) so MCP-aware AI clients (Claude
+  Desktop, Cursor, etc.) can push to Tellie, read it back, and drive the
+  prompter (`control_prompter`, Tellie 1.8, Pro). See [mcp/README.md](mcp/README.md).
 - **`plugins/tellie-pulse/`**: the **Tellie Pulse** Claude Code plugin (skill + MCP
   server + finish/needs-you hooks). Install with
   `claude plugin marketplace add ChazinMac/tellie-dev` then
@@ -44,7 +48,9 @@ capable agent here and say "Tellie me"): <https://tellieapp.com/llms.txt>.
 
 Published to npm: `@tellie/mcp` and `@tellie/cli` are live. The Claude Code hook
 and the fleet feed ship with the `@tellie/cli` 0.5.x line (pairs with Tellie
-1.4.3+, which added the feed watcher and origin labels in the notch).
+1.4.3+, which added the feed watcher and origin labels in the notch). The
+prompter commands arrive in `@tellie/cli` 0.6.0 and `@tellie/mcp` 0.5.0, which
+publish once Tellie 1.8 ships.
 
 ## The story
 
