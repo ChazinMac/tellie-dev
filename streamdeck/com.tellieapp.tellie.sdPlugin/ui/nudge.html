@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Nudge Settings</title>
+		<meta charset="utf-8" />
+		<style>
+			body { margin: 0; padding: 8px 12px; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #d8d8d8; background: transparent; }
+			.row { display: flex; align-items: center; margin: 6px 0; }
+			.row label { width: 90px; flex: none; color: #969696; }
+			select { flex: 1; padding: 4px 6px; border: 1px solid #3d3d3d; border-radius: 4px; background: #2d2d2d; color: #fff; font: inherit; }
+			p { margin: 10px 0 0 90px; color: #969696; line-height: 1.4; }
+		</style>
+	</head>
+	<body>
+		<div class="row">
+			<label for="ask">Say</label>
+			<select id="ask">
+				<option value="line">Your next line</option>
+				<option value="key">A key phrase</option>
+				<option value="again">The last words again</option>
+				<option value="back">One sentence back</option>
+			</select>
+		</div>
+		<p>Works during a take with Nudge turned on in Tellie's Settings.</p>
+		<script>
+			// Stream Deck calls this when the settings page opens. No outside scripts.
+			let socket, context;
+			function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+				context = uuid;
+				const settings = (JSON.parse(actionInfo).payload || {}).settings || {};
+				document.getElementById("ask").value = settings.ask || "line";
+				socket = new WebSocket("ws://127.0.0.1:" + port);
+				socket.onopen = () => socket.send(JSON.stringify({ event: registerEvent, uuid }));
+			}
+			document.getElementById("ask").addEventListener("change", (e) => {
+				if (socket && socket.readyState === 1) socket.send(JSON.stringify({ event: "setSettings", context, payload: { ask: e.target.value } }));
+			});
+		</script>
+	</body>
+</html>

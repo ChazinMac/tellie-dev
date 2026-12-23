@@ -1,20 +1,50 @@
 <!doctype html>
-<html>
-	<head lang="en">
+<html lang="en">
+	<head>
 		<title>Pulse Settings</title>
 		<meta charset="utf-8" />
-		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<style>
+			body { margin: 0; padding: 8px 12px; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #d8d8d8; background: transparent; }
+			.row { display: flex; align-items: center; margin: 6px 0; }
+			.row label { width: 90px; flex: none; color: #969696; }
+			.row input[type="text"] { flex: 1; min-width: 0; padding: 5px 7px; border: 1px solid #3d3d3d; border-radius: 4px; background: #2d2d2d; color: #fff; font: inherit; }
+			.row input[type="text"]:focus { outline: none; border-color: #007aff; }
+			.check { display: flex; align-items: center; gap: 6px; color: #d8d8d8; }
+		</style>
 	</head>
-
 	<body>
-		<sdpi-item label="Status">
-			<sdpi-textfield setting="text" placeholder="Live in 5" maxlength="80"></sdpi-textfield>
-		</sdpi-item>
-		<sdpi-item label="Link">
-			<sdpi-textfield setting="link" placeholder="Optional: opens when you click the row"></sdpi-textfield>
-		</sdpi-item>
-		<sdpi-item label="Attention">
-			<sdpi-checkbox setting="attention" label="Pulse orange until cleared"></sdpi-checkbox>
-		</sdpi-item>
+		<div class="row"><label for="text">Status</label><input id="text" type="text" maxlength="80" placeholder="Type a status, e.g. Live in 5" /></div>
+		<div class="row"><label for="link">Link</label><input id="link" type="text" placeholder="Optional: opens when you click the row" /></div>
+		<div class="row"><label>Attention</label><label class="check"><input id="attention" type="checkbox" /> Pulse orange until cleared</label></div>
+		<script>
+			// Stream Deck calls this when the settings page opens. No outside scripts: the page talks to Stream Deck directly.
+			let socket, context, settings = {};
+			function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+				context = uuid;
+				settings = (JSON.parse(actionInfo).payload || {}).settings || {};
+				document.getElementById("text").value = settings.text || "";
+				document.getElementById("link").value = settings.link || "";
+				document.getElementById("attention").checked = !!settings.attention;
+				socket = new WebSocket("ws://127.0.0.1:" + port);
+				socket.onopen = () => socket.send(JSON.stringify({ event: registerEvent, uuid }));
+				socket.onmessage = (msg) => {
+					const data = JSON.parse(msg.data);
+					if (data.event === "didReceiveSettings" && data.payload && data.payload.settings) {
+						settings = data.payload.settings;
+						if (document.activeElement.id !== "text") document.getElementById("text").value = settings.text || "";
+					}
+				};
+			}
+			function save() {
+				settings = {
+					text: document.getElementById("text").value,
+					link: document.getElementById("link").value,
+					attention: document.getElementById("attention").checked,
+				};
+				if (socket && socket.readyState === 1) socket.send(JSON.stringify({ event: "setSettings", context, payload: settings }));
+			}
+			for (const id of ["text", "link"]) document.getElementById(id).addEventListener("input", save);
+			document.getElementById("attention").addEventListener("change", save);
+		</script>
 	</body>
 </html>

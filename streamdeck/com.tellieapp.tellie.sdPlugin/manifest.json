@@ -2,10 +2,25 @@
 	"Name": "Tellie",
 	"Version": "1.0.0.0",
 	"Author": "Steve Chazin",
-	"Description": "Your script, one press away. Tellie puts your words in the Mac notch, right under your camera. It follows your voice, holds your place while you ad-lib, and stays invisible on stream. One key drops your talking points into the notch, one posts a cue like “Live in 5,” and one clears the stage for your next segment. Works with the free Tellie app for macOS.",
+	"Description": "Run your teleprompter from your Stream Deck. Play and pause the scroll, turn Voice Follow on and off, jump back to the top, and float the prompter free of the notch, with keys that light up so you can see what Tellie is doing at a glance. Notch keys park your talking points, post a cue like “Live in 5,” and clear the stage between segments. Needs Tellie for macOS: every download includes Tellie Pro free for 10 days, then Tellie stays free as a basic teleprompter with the notch keys, and Pro ($29 once) keeps the prompter keys.",
 	"URL": "https://tellieapp.com/?via=mkt-streamdeck",
 	"SupportURL": "https://tellieapp.com/help?via=mkt-streamdeck",
 	"Actions": [
+		{
+			"Name": "Send Selection",
+			"UUID": "com.tellieapp.tellie.send-selection",
+			"Icon": "imgs/actions/send-selection/icon",
+			"Tooltip": "Send the text you have selected in any app to the notch, ready to read. Free.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/send-selection/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
 		{
 			"Name": "Send Clipboard",
 			"UUID": "com.tellieapp.tellie.send-clipboard",
@@ -51,6 +66,237 @@
 					"TitleAlignment": "bottom"
 				}
 			]
+		},
+		{
+			"Name": "Play / Pause",
+			"UUID": "com.tellieapp.tellie.play-pause",
+			"Icon": "imgs/actions/play-pause/icon",
+			"Tooltip": "Start the prompter scrolling, or pause it. Opens the prompter if it is closed. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-pause/key",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/play-pause/key-on",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"DisableAutomaticStates": true
+		},
+		{
+			"Name": "Voice Follow",
+			"UUID": "com.tellieapp.tellie.voice-follow",
+			"Icon": "imgs/actions/voice-follow/icon",
+			"Tooltip": "Voice Follow on or off. Lit while Tellie is listening. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/voice-follow/key",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/voice-follow/key-on",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"DisableAutomaticStates": true
+		},
+		{
+			"Name": "Back to Top",
+			"UUID": "com.tellieapp.tellie.top",
+			"Icon": "imgs/actions/top/icon",
+			"Tooltip": "Back to the top of your script. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/top/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Show Prompter",
+			"UUID": "com.tellieapp.tellie.show-prompter",
+			"Icon": "imgs/actions/show-prompter/icon",
+			"Tooltip": "Open or close the prompter. Lit while it is open. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/show-prompter/key",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/show-prompter/key-on",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"DisableAutomaticStates": true
+		},
+		{
+			"Name": "Unpin",
+			"UUID": "com.tellieapp.tellie.unpin",
+			"Icon": "imgs/actions/unpin/icon",
+			"Tooltip": "Float the prompter free of the notch, or put it back. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/unpin/key",
+					"TitleAlignment": "bottom"
+				},
+				{
+					"Image": "imgs/actions/unpin/key-on",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"DisableAutomaticStates": true
+		},
+		{
+			"Name": "Faster",
+			"UUID": "com.tellieapp.tellie.faster",
+			"Icon": "imgs/actions/faster/icon",
+			"Tooltip": "Scroll faster (10 steps). Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/faster/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Slower",
+			"UUID": "com.tellieapp.tellie.slower",
+			"Icon": "imgs/actions/slower/icon",
+			"Tooltip": "Scroll slower (10 steps). Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/slower/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Bigger Text",
+			"UUID": "com.tellieapp.tellie.bigger",
+			"Icon": "imgs/actions/bigger/icon",
+			"Tooltip": "Make the prompter text bigger. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/bigger/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Smaller Text",
+			"UUID": "com.tellieapp.tellie.smaller",
+			"Icon": "imgs/actions/smaller/icon",
+			"Tooltip": "Make the prompter text smaller. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/smaller/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Next Section",
+			"UUID": "com.tellieapp.tellie.next-section",
+			"Icon": "imgs/actions/next-section/icon",
+			"Tooltip": "Jump to the next section of your script. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next-section/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Previous Section",
+			"UUID": "com.tellieapp.tellie.previous-section",
+			"Icon": "imgs/actions/previous-section/icon",
+			"Tooltip": "Back to the previous section of your script. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous-section/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Next Document",
+			"UUID": "com.tellieapp.tellie.next-document",
+			"Icon": "imgs/actions/next-document/icon",
+			"Tooltip": "The next script in your folder. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next-document/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Previous Document",
+			"UUID": "com.tellieapp.tellie.previous-document",
+			"Icon": "imgs/actions/previous-document/icon",
+			"Tooltip": "The previous script in your folder. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous-document/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"Name": "Nudge",
+			"UUID": "com.tellieapp.tellie.nudge",
+			"Icon": "imgs/actions/nudge/icon",
+			"Tooltip": "Nudge: your next line, a key phrase, the last words again, or one sentence back, in your ear. Tellie Pro.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/nudge/key",
+					"TitleAlignment": "bottom"
+				}
+			],
+			"PropertyInspectorPath": "ui/nudge.html"
 		}
 	],
 	"Category": "Tellie",
