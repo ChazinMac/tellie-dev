@@ -1,7 +1,7 @@
 {
   "name": "tellie-pulse",
   "displayName": "Tellie Pulse",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Claude pulses what it's doing to your Mac notch: live status, clickable PR and preview links, and a quiet tap when a long task finishes or needs you. Needs the free Tellie app for macOS.",
   "author": {
     "name": "Steve Chazin",

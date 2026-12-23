@@ -2,7 +2,7 @@
   "mcpServers": {
     "tellie": {
       "command": "npx",
-      "args": ["-y", "@tellie/mcp@0.4.5"]
+      "args": ["-y", "@tellie/mcp@0.5.0"]
     }
   }
 }
