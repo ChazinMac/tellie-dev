@@ -1,7 +1,8 @@
 # @tellie/mcp
 
 An MCP server that lets AI clients (Claude Desktop, etc.) push text to
-**Tellie's silent second screen** in the Mac notch. It wraps the public
+**Tellie's silent second screen** in the Mac notch, read it back, and (with
+Tellie 1.8 and Tellie Pro) drive the teleprompter itself. It wraps the public
 `tellie://` URL scheme (documented in Tellie's INTEGRATIONS.md), so it needs
 no private API and works against any installed Tellie build.
 
@@ -18,6 +19,24 @@ no private API and works against any installed Tellie build.
   `source`, or clear everything without it.
 - **`send_to_tellie(text, source?)`** — load readable content as a
   teleprompter script (click the notch to read it full).
+- **`read_notch()`**: the live notch (each source's line, any parked send) and,
+  with Tellie 1.8, a `prompter` block: open, playing, listening (Voice Follow),
+  unpinned, speed, fontSize, document, documents, and pro. Starts with a plain
+  summary line such as `Prompter: open, playing, Voice Follow on, speed 90,
+  text 18 pt`. Free.
+- **`read_log(source?, sinceHours?, limit?)`**: the notch history (Tellie Pro
+  records it).
+- **`control_prompter(command, state?, ask?)`**: drive the prompter. Needs
+  Tellie 1.8 or later and **Tellie Pro**, the same rule as Tellie's global
+  shortcuts (without Pro, Tellie shows the user a short note and nothing
+  changes). `command` is one of `play`, `pause`, `play-pause`, `top`, `show`,
+  `hide`, `show-hide`, `listen` (`state: "on"` or `"off"`, or omit to toggle),
+  `faster`, `slower`, `bigger`, `smaller`, `next-section`, `previous-section`,
+  `next-document`, `previous-document`, `unpin`, `pin`, `nudge` (`ask: "line"`,
+  `"key"`, `"again"` or `"back"`). Returns what the prompter is doing afterward,
+  read back from Tellie's state file.
+- **`send_selection()`**: sends the text selected in the app the user is in to
+  the notch, like Control-Option-Command-T. Free, Tellie 1.8 or later.
 
 ## Run / test locally
 

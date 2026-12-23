@@ -3,10 +3,13 @@
 A `tellie` command-line tool for [Tellie](https://tellieapp.com/developers), the silent
 second screen that lives in the Mac notch. Push a glanceable one-line status to
 the notch from your terminal, a script, CI, or an AI agent, and read it back.
-Thin wrapper over the public `tellie://` URL scheme: no private API, works
-against any installed Tellie build, and encoding is handled for you.
+With Tellie 1.8 it can also drive the teleprompter itself (play, pause, Voice
+Follow, speed, sections, Nudge). Thin wrapper over the public `tellie://` URL
+scheme: no private API, works against any installed Tellie build, and encoding
+is handled for you.
 
-Requires a Mac with Tellie installed and running. 100% free.
+Requires a Mac with Tellie installed and running. The notch commands are free.
+The prompter commands are Tellie Pro (see below).
 
 ## Use
 
@@ -34,6 +37,43 @@ npx @tellie/cli --help
 ```
 
 Installed globally (or via `npx`), the command is just `tellie ...`.
+
+## Drive the prompter (Tellie 1.8, Tellie Pro)
+
+Everything the global shortcuts and the Stream Deck keys do, from a script or
+an agent. These are **Tellie Pro**, the same rule as Tellie's global shortcuts
+(every download gets them during the free trial). Without Pro, Tellie shows a
+short "Tellie Pro" note and the prompter does not change. They need Tellie 1.8
+or later; an older Tellie ignores them.
+
+| Command | What it does |
+| --- | --- |
+| `tellie play` | Opens the prompter if it is closed, then starts the scroll. |
+| `tellie pause` | Stops the scroll where it is. |
+| `tellie play-pause` | Toggles the scroll (the prompter must be open). |
+| `tellie top` | Back to the top of the script. |
+| `tellie show` / `hide` / `show-hide` | Opens, closes or toggles the prompter. |
+| `tellie listen [on\|off]` | Voice Follow: toggles it, or sets it on or off. Does nothing until Voice Follow is set up in Tellie's Settings. |
+| `tellie faster` / `slower` | Scroll speed up or down 10 (range 10 to 200). |
+| `tellie bigger` / `smaller` | Text 2 points bigger or smaller (range 14 to 48). |
+| `tellie next-section` / `previous-section` | Jumps between the script's sections (the prompter must be open). |
+| `tellie next-document` / `previous-document` | The next or previous script in the open script folder. |
+| `tellie unpin` / `pin` | Floats the prompter free of the notch (opening it if closed), or puts it back. |
+| `tellie nudge line\|key\|again\|back` | Nudge: your next line, a key phrase, the last words again, or one sentence back. During a take with Nudge on. |
+| `tellie send-selection` | Sends the text selected in the app you are in to the notch, like Control-Option-Command-T. **Free.** |
+
+Check what happened with `tellie status`, which now ends with a line like
+`Prompter: open, playing, Voice Follow on, speed 90, text 18 pt`.
+`tellie status --json` has the full `prompter` block:
+
+```json
+"prompter": { "open": true, "playing": false, "listening": true, "unpinned": false,
+              "pro": true, "speed": 60, "fontSize": 22, "document": 2, "documents": 5 }
+```
+
+`document` is which script of the open folder is loaded (`0` when no folder is
+open). `pro` says whether the prompter commands will answer. The block never
+holds script text.
 
 ## Tap your notch when Claude Code is done
 

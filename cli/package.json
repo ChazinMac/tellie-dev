@@ -1,7 +1,7 @@
 {
   "name": "@tellie/cli",
-  "version": "0.5.8",
-  "description": "Command-line tool for Tellie: push text to the silent second screen in the Mac notch.",
+  "version": "0.6.0",
+  "description": "Command-line tool for Tellie: push text to the silent second screen in the Mac notch, and drive the teleprompter.",
   "type": "module",
   "bin": {
     "tellie": "index.mjs"
@@ -28,6 +28,7 @@
     "menu-bar",
     "teleprompter",
     "second-screen",
+    "stream-deck",
     "cli",
     "command-line"
   ]
